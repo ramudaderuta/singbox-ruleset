@@ -47,6 +47,29 @@ The old `locals-web`, `locals-ip`, `shs-web`, and `shs-ip` sources and exports
 have been removed. Migrate consumers separately; the new rule sets
 are derived from PAC policy and are not a coverage-preserving rename.
 
+### Consolidate a local Hiddify deployment
+
+For a Hiddify bundle using the split CN DNS sets, stage an offline, private
+overlay with:
+
+```sh
+python3 scripts/merge_hiddify_rules.py \
+  --bundle /opt/hiddify-core --output /var/tmp/hiddify-rules-overlay
+```
+
+The output directory must not exist and must be outside Git. The overlay
+amends `config/config.json`, combines the independent CN and PAC conditions
+into `dns-cn-query.json`, and combines the two NXDOMAIN lists into
+`dns-reject.json`. An exact PAC exclusion does not override an independent
+CN match. The existing `locals` and `shs` binary files are copied unchanged
+to `locals.srs` and `shs.srs`; their routing order is unchanged.
+
+This writes only the changed files, not a full bundle. Verify the overlay
+with the target engine before applying it; the tool never reloads a service
+or changes the input bundle. Do not commit the overlay: both the source
+configuration and the DNS inputs are local, and are not part of the
+published DAT/SRS artifacts.
+
 ## FakeIP exclusions
 
 - **Editable JSON:** [`rules/local/fake-ip-filter.json`](rules/local/fake-ip-filter.json)
