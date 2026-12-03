@@ -14,6 +14,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL = Path("rules/local")
 MOSDNS_LOCAL = {LOCAL / "locals.json", LOCAL / "shs.json"}
+HIDDIFY_DNS_ONLY = {LOCAL / "dns-cn-query.json", LOCAL / "dns-reject.json"}
 DNS_FIELDS = {"domain", "domain_suffix", "domain_regex"}
 DUSTIN = Path("rules/upstream/dustinwin")
 FAKE_IP = LOCAL / "fake-ip-filter.json"
@@ -213,6 +214,10 @@ def build(stage, updates, compiler):
         if path in MOSDNS_LOCAL:
             for target, text_data in mosdns_exports(data, path):
                 write_artifact(stage, outputs, target, text_data)
+        elif path in HIDDIFY_DNS_ONLY:
+            # A flat DAT cannot represent the PAC-only exclusion in dns-cn-query.
+            # Both DNS snapshots are published as source JSON and SRS only.
+            pass
         elif path == FAKE_IP:
             doc = rules_json(data, path, allowed=("domain", "domain_suffix"))
             validate_fake_ip(doc)
@@ -232,7 +237,7 @@ def build(stage, updates, compiler):
             raise ValueError(f"{target}: expected SRS format v2")
         outputs[target] = binary
 
-        if path not in MOSDNS_LOCAL:
+        if path not in MOSDNS_LOCAL | HIDDIFY_DNS_ONLY:
             target = Path("dat") / name.with_suffix(".dat")
             write_artifact(stage, outputs, target, text_data)
 

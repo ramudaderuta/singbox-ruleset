@@ -66,9 +66,19 @@ to `locals.srs` and `shs.srs`; their routing order is unchanged.
 
 This writes only the changed files, not a full bundle. Verify the overlay
 with the target engine before applying it; the tool never reloads a service
-or changes the input bundle. Do not commit the overlay: both the source
-configuration and the DNS inputs are local, and are not part of the
-published DAT/SRS artifacts.
+or changes the input bundle. Do not commit the overlay or its host config.
+
+The two approved DNS snapshots are published separately:
+
+| Source JSON | Compiled SRS | Purpose |
+| --- | --- | --- |
+| [dns-cn-query.json](rules/local/dns-cn-query.json) | [dns-cn-query.srs](srs/dns-cn-query.srs) | Matches independent CN names or PAC names, with exact exclusions scoped to PAC only. |
+| [dns-reject.json](rules/local/dns-reject.json) | [dns-reject.srs](srs/dns-reject.srs) | Matches names for the DNS rejection rule, including the merged reverse-lookup suffixes. |
+
+These are DNS matchers, not connection-routing sets. The caller still sets
+the DNS action and order. They have no DAT export: flattening the CN
+matcher would lose its scoped exclusions. The existing DAT exports for
+`locals`, `shs`, and `locals-excluded` are unchanged.
 
 ## FakeIP exclusions
 
