@@ -17,8 +17,11 @@ MOSDNS_LOCAL = {LOCAL / "locals.json", LOCAL / "shs.json"}
 HIDDIFY_DNS_ONLY = {LOCAL / "dns-cn-query.json", LOCAL / "dns-reject.json"}
 DNS_FIELDS = {"domain", "domain_suffix", "domain_regex"}
 DUSTIN = Path("rules/upstream/dustinwin")
+METACUBEX = Path("rules/upstream/MetaCubeX")
 FAKE_IP = LOCAL / "fake-ip-filter.json"
-REMOTE_RULES = ("ads", "cn", "cnip", "proxy")
+DUSTIN_RULES = ("ads", "cn", "proxy")
+GEOIP_RULES = {"cnip": "cn", "hkip": "hk"}
+NON_CN_HK = Path("srs/dns-non-cn-hk.srs")
 LEGACY_NAMES = {Path("cnc-ipv4"), Path("globalMedia")}
 DAT_FIELDS = {
     "domain": "full:",
@@ -50,13 +53,28 @@ def refresh_sources(repo, branch, paths):
     ref = json.loads(download(f"{api}/git/ref/heads/{branch}"))["object"]["sha"]
     if not SHA1.fullmatch(ref):
         raise ValueError(f"{repo}: invalid commit SHA")
-    tree = json.loads(download(f"{api}/git/trees/{ref}?recursive=1"))
-    if tree["truncated"] is not False:
-        raise ValueError(f"{repo}: incomplete tree")
-    entries = {item["path"]: item for item in tree["tree"]}
+    trees = {}
+
+    def entry_for(remote):
+        sha = ref
+        parts = Path(remote).parts
+        for index, part in enumerate(parts):
+            if sha not in trees:
+                tree = json.loads(download(f"{api}/git/trees/{sha}"))
+                if tree["truncated"] is not False:
+                    raise ValueError(f"{repo}: incomplete tree")
+                trees[sha] = {item["path"]: item for item in tree["tree"]}
+            entry = trees[sha].get(part, {})
+            if index == len(parts) - 1:
+                return entry
+            sha = entry.get("sha", "")
+            if entry.get("type") != "tree" or not SHA1.fullmatch(sha):
+                raise ValueError(f"{repo}: missing or invalid directory for {remote}")
+        raise ValueError(f"{repo}: empty source path")
+
     changes = {}
     for remote, local in paths.items():
-        entry = entries.get(remote, {})
+        entry = entry_for(remote)
         sha = entry.get("sha", "")
         size = entry.get("size", 0)
         if entry.get("type") != "blob" or entry.get("mode") != "100644" or not SHA1.fullmatch(sha) or not 0 < size <= MAX_DOWNLOAD:
@@ -93,6 +111,37 @@ def rules_json(data, path, allowed=DAT_FIELDS):
             ):
                 raise ValueError(f"{path}: invalid {key} values")
     return doc
+
+
+def geoip_networks(data, path):
+    doc = rules_json(data, path, allowed=("ip_cidr",))
+    networks = [ipaddress.ip_network(value) for rule in doc["rules"] for value in rule["ip_cidr"]]
+    if {net.version for net in networks} != {4, 6} or any(net.prefixlen == 0 for net in networks):
+        raise ValueError(f"{path}: expected non-global IPv4 and IPv6 GeoIP ranges")
+    return networks
+
+
+def non_cn_hk_source(networks):
+    result = []
+    for family, address in ((4, ipaddress.IPv4Address), (6, ipaddress.IPv6Address)):
+        ranges = sorted((int(net.network_address), int(net.broadcast_address))
+                        for net in networks if net.version == family)
+        end = (1 << address(0).max_prefixlen) - 1
+        if not ranges:
+            raise ValueError(f"missing IPv{family} GeoIP data")
+
+        cidrs = []
+        cursor = 0
+        for start, stop in ranges:
+            if start > cursor:
+                cidrs.extend(ipaddress.summarize_address_range(address(cursor), address(start - 1)))
+            cursor = max(cursor, stop + 1)
+        if cursor <= end:
+            cidrs.extend(ipaddress.summarize_address_range(address(cursor), address(end)))
+        if not cidrs:
+            raise ValueError(f"empty IPv{family} GeoIP complement")
+        result.extend(map(str, cidrs))
+    return (json.dumps({"version": 1, "rules": [{"ip_cidr": result}]}) + "\n").encode()
 
 
 def validate_fake_ip(doc):
@@ -198,16 +247,32 @@ def build_mosdns_local(stage):
     return outputs
 
 
+def compile_srs(stage, outputs, compiler, source_path, target, data):
+    source = stage / source_path
+    source.parent.mkdir(parents=True, exist_ok=True)
+    source.write_bytes(data)
+    binary = stage / target
+    binary.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run([compiler, "rule-set", "compile", str(source), "-o", str(binary)], check=True)
+    payload = binary.read_bytes()
+    if len(payload) <= 4 or payload[:4] != SRS_V2:
+        raise ValueError(f"{target}: expected SRS format v2")
+    outputs[target] = binary
+
+
 def build(stage, updates, compiler):
     outputs = {}
     inputs = {
         file.relative_to(ROOT / LOCAL).with_suffix(""): file.relative_to(ROOT)
         for file in (ROOT / LOCAL).rglob("*.json")
     }
-    extra = {Path("remote") / name: DUSTIN / f"{name}.json" for name in REMOTE_RULES}
-    if inputs.keys() & (extra.keys() | LEGACY_NAMES):
+    geoip = {Path("remote") / name: METACUBEX / f"{source}.json"
+             for name, source in GEOIP_RULES.items()}
+    extra = {Path("remote") / name: DUSTIN / f"{name}.json" for name in DUSTIN_RULES} | geoip
+    if inputs.keys() & (extra.keys() | LEGACY_NAMES | {Path(NON_CN_HK.stem)}):
         raise ValueError("local source conflicts with a reserved rule name")
     inputs.update(extra)
+    networks = []
 
     for name, path in sorted(inputs.items()):
         data = source_bytes(path, updates)
@@ -222,24 +287,22 @@ def build(stage, updates, compiler):
             doc = rules_json(data, path, allowed=("domain", "domain_suffix"))
             validate_fake_ip(doc)
             text_data = dat_bytes(doc)
+        elif name in geoip:
+            geo_networks = geoip_networks(data, path)
+            networks.extend(geo_networks)
+            text_data = ("\n".join(sorted({str(net) for net in geo_networks})) + "\n").encode()
         else:
             text_data = dat_bytes(rules_json(data, path))
-        source = stage / path
-        source.parent.mkdir(parents=True, exist_ok=True)
-        source.write_bytes(data)
 
         target = Path("srs") / name.with_suffix(".srs")
-        binary = stage / target
-        binary.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run([compiler, "rule-set", "compile", str(source), "-o", str(binary)], check=True)
-        payload = binary.read_bytes()
-        if len(payload) <= 4 or payload[:4] != SRS_V2:
-            raise ValueError(f"{target}: expected SRS format v2")
-        outputs[target] = binary
+        compile_srs(stage, outputs, compiler, path, target, data)
 
         if path not in MOSDNS_LOCAL | HIDDIFY_DNS_ONLY:
             target = Path("dat") / name.with_suffix(".dat")
             write_artifact(stage, outputs, target, text_data)
+
+    compile_srs(stage, outputs, compiler, NON_CN_HK.with_suffix(".json"), NON_CN_HK,
+                non_cn_hk_source(networks))
 
     for path in (Path("srs"), Path("dat")):
         unmanaged = {file.relative_to(ROOT) for file in (ROOT / path).rglob(f"*.{path.name}")} - outputs.keys()
@@ -270,6 +333,13 @@ def matches(path, candidate):
         return False
 
 
+def refresh_geoip_sources():
+    return refresh_sources(
+        "MetaCubeX/meta-rules-dat", "sing",
+        {f"geo/geoip/{name}.json": METACUBEX / f"{name}.json" for name in GEOIP_RULES.values()},
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description="Refresh sources and build sing-box rule sets.")
     modes = parser.add_mutually_exclusive_group()
@@ -284,8 +354,9 @@ def main():
     if args.refresh:
         updates = refresh_sources(
             "DustinWin/ruleset_geodata", "sing-box-ruleset",
-            {f"{name}.json": DUSTIN / f"{name}.json" for name in REMOTE_RULES},
+            {f"{name}.json": DUSTIN / f"{name}.json" for name in DUSTIN_RULES},
         )
+        updates.update(refresh_geoip_sources())
 
     with TemporaryDirectory(prefix=".rule-build-", dir=ROOT) as directory:
         stage = Path(directory)

@@ -125,7 +125,24 @@ python3 scripts/update_rules.py --check --compiler "$compiler"
 python3 scripts/update_rules.py --refresh --compiler "$compiler"
 ```
 
-The four existing remote JSON rules come from [DustinWin's sing-box rules](https://github.com/DustinWin/ruleset_geodata/tree/sing-box-ruleset).
+The remote domain snapshots (`ads`, `cn`, and `proxy`) come from
+[DustinWin's sing-box rules](https://github.com/DustinWin/ruleset_geodata/tree/sing-box-ruleset).
+The China and Hong Kong GeoIP JSON snapshots come from
+[MetaCubeX's sing branch](https://github.com/MetaCubeX/meta-rules-dat/tree/sing/geo/geoip)
+and are saved unchanged in [`rules/upstream/MetaCubeX/`](rules/upstream/MetaCubeX).
+
+| GeoIP input | Published artifacts |
+| --- | --- |
+| `cn.json` | `srs/remote/cnip.srs`, `dat/remote/cnip.dat` |
+| `hk.json` | `srs/remote/hkip.srs`, `dat/remote/hkip.dat` |
+| Both snapshots | `srs/dns-non-cn-hk.srs` |
+
+`dns-non-cn-hk.srs` is the complement of the union of both lists, calculated
+separately over the full IPv4 and IPv6 address spaces. It contains IP ranges,
+not domain names. It lets a DNS policy reject a whole answer when any returned
+address falls outside both GeoIP sets. The scheduled job fetches both source
+files from the same MetaCubeX commit and publishes the three artifacts together.
+
 Refresh resolves each upstream branch once, compares Git blob SHA-1 before
 fetching, and checks the size and blob ID of each changed download. It
 validates source data and builds the full batch in temporary staging before
