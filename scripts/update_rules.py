@@ -389,13 +389,12 @@ def main():
     parser = argparse.ArgumentParser(description="Refresh sources and build sing-box rule sets.")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--refresh", action="store_true", help="Fetch changed upstream blobs before building.")
-    modes.add_argument("--refresh-asn", action="store_true", help="Refresh only the RouteViews IPv4 snapshot before building.")
     modes.add_argument("--check", action="store_true", help="Build offline and fail if committed outputs would change.")
     parser.add_argument("--mosdns-local", action="store_true", help="Export only the local mosdns qname and exclusion lists.")
     parser.add_argument("--compiler", default="hiddify-rules-compile", help="Path to the rules compiler.")
     args = parser.parse_args()
-    if args.mosdns_local and (args.refresh or args.refresh_asn):
-        parser.error("--mosdns-local cannot be combined with a refresh")
+    if args.mosdns_local and args.refresh:
+        parser.error("--mosdns-local cannot be combined with --refresh")
     updates = {}
     if args.refresh:
         updates = refresh_sources(
@@ -403,7 +402,6 @@ def main():
             {f"{name}.json": DUSTIN / f"{name}.json" for name in DUSTIN_RULES},
         )
         updates.update(refresh_geoip_sources())
-    if args.refresh or args.refresh_asn:
         updates.update(refresh_direct_asn_source())
 
     with TemporaryDirectory(prefix=".rule-build-", dir=ROOT) as directory:

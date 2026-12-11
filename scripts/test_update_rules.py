@@ -119,12 +119,12 @@ class DirectASNTests(unittest.TestCase):
     def test_refresh_keeps_previous_outputs_when_compile_fails(self):
         with TemporaryDirectory() as directory, patch.object(
             update_rules, "ROOT", Path(directory)
-        ), patch("sys.argv", ["update_rules.py", "--refresh-asn"]), patch.object(
+        ), patch("sys.argv", ["update_rules.py", "--refresh"]), patch.object(
             update_rules, "refresh_direct_asn_source",
             return_value={update_rules.DIRECT_ASN_SOURCE: encoded("8.8.8.0/24")},
         ), patch.object(
             update_rules, "build", side_effect=subprocess.CalledProcessError(1, "fixture-compiler")
-        ), patch.object(update_rules, "refresh_sources") as refresh_other:
+        ), patch.object(update_rules, "refresh_sources", return_value={}):
             source, srs = (Path(directory) / name for name in (update_rules.DIRECT_ASN_SOURCE, update_rules.DIRECT_ASN_SRS))
             source.parent.mkdir(parents=True)
             source.write_bytes(encoded("9.9.9.0/24"))
@@ -132,7 +132,6 @@ class DirectASNTests(unittest.TestCase):
             srs.write_bytes(b"existing SRS")
             with self.assertRaises(subprocess.CalledProcessError):
                 update_rules.main()
-            refresh_other.assert_not_called()
             self.assertEqual(source.read_bytes(), encoded("9.9.9.0/24"))
             self.assertEqual(srs.read_bytes(), b"existing SRS")
 
