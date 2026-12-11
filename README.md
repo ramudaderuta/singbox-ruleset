@@ -143,17 +143,42 @@ not domain names. It lets a DNS policy reject a whole answer when any returned
 address falls outside both GeoIP sets. The scheduled job fetches both source
 files from the same MetaCubeX commit and publishes the three artifacts together.
 
-Refresh resolves each upstream branch once, compares Git blob SHA-1 before
-fetching, and checks the size and blob ID of each changed download. It
-validates source data and builds the full batch in temporary staging before
-any replacement. Only changed files are replaced. An existing SRS v2 file
+### Direct ASN IPv4 candidates
+
+The candidate list contains exactly AS8075, AS16625, AS20940, AS24429,
+AS37963, AS45102, AS54113, AS58593, and AS209242. The refresh queries
+[RouteViews by origin ASN](https://api.routeviews.org/docs/#asn), drops IPv6,
+and collapses overlapping or adjacent IPv4 prefixes without widening their
+union. It publishes the
+[sing-box JSON source](rules/upstream/RouteViews/direct-asn-ip.json) and
+[SRS v2](srs/direct-asn-ip.srs) together. There is no DAT export.
+
+Each ASN must return at least one valid IPv4 prefix. A failed fetch,
+invalid response, or failed compilation leaves the previous published pair
+in place. Offline builds and pull requests use the checked-in JSON,
+not live BGP results. To refresh only RouteViews locally:
+
+```sh
+python3 scripts/update_rules.py --refresh-asn --compiler "$compiler"
+```
+
+This is a routing candidate set, not a guarantee that every IP in the ASN
+is reachable. It is not merged into CN/HK or attached to `DIRECT`
+automatically; selecting a route remains a separate deployment decision.
+
+For Git-backed sources, refresh resolves each upstream branch once, compares
+Git blob SHA-1 before fetching, and checks the size and blob ID of each changed
+download. The builder validates source data and builds the full batch in
+temporary staging before any replacement. Only changed files are replaced.
+An existing SRS v2 file
 is kept when its decoded rule payload matches the new output, even if the
 compressed bytes differ. This avoids downloads caused only by a compressor change.
 
 One [Rules workflow](.github/workflows/rules.yml) checks builds on pull
 requests without write access, builds on pushes to `main`, and refreshes
 upstream sources at 19:00 UTC (03:00 Beijing time the next day) or when run
-manually on `main`. A successful publishing job commits changed source
+manually on `main`. The additional schedule at minute 17 of every even UTC
+hour refreshes only RouteViews. A successful publishing job commits changed source
 snapshots and generated files together; a failed download or build does not
 publish them.
 

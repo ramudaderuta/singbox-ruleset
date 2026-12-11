@@ -22,6 +22,9 @@ FAKE_IP = LOCAL / "fake-ip-filter.json"
 DUSTIN_RULES = ("ads", "cn", "proxy")
 GEOIP_RULES = {"cnip": "cn", "hkip": "hk"}
 NON_CN_HK = Path("srs/dns-non-cn-hk.srs")
+DIRECT_ASNS = (8075, 16625, 20940, 24429, 37963, 45102, 54113, 58593, 209242)
+DIRECT_ASN_SOURCE = Path("rules/upstream/RouteViews/direct-asn-ip.json")
+DIRECT_ASN_SRS = Path("srs/direct-asn-ip.srs")
 LEGACY_NAMES = {Path("cnc-ipv4"), Path("globalMedia")}
 DAT_FIELDS = {
     "domain": "full:",
@@ -119,6 +122,44 @@ def geoip_networks(data, path):
     if {net.version for net in networks} != {4, 6} or any(net.prefixlen == 0 for net in networks):
         raise ValueError(f"{path}: expected non-global IPv4 and IPv6 GeoIP ranges")
     return networks
+
+
+def candidate_ipv4_prefixes(values, source, *, ignore_ipv6=False):
+    if not isinstance(values, list) or any(not isinstance(value, str) or "/" not in value for value in values):
+        raise ValueError(f"{source}: expected a list of CIDRs")
+    networks = []
+    for value in values:
+        network = ipaddress.ip_network(value)
+        if network.version == 6 and ignore_ipv6:
+            continue
+        if network.version != 4 or not network.prefixlen or not network.is_global or network.is_multicast:
+            raise ValueError(f"{source}: invalid public IPv4 prefix: {value}")
+        networks.append(network)
+    if not networks:
+        raise ValueError(f"{source}: no IPv4 prefixes")
+    return networks
+
+
+def refresh_direct_asn_source():
+    networks = []
+    for asn in DIRECT_ASNS:
+        url = f"https://api.routeviews.org/asn/{asn}?af=4"
+        prefixes = candidate_ipv4_prefixes(json.loads(download(url)), f"RouteViews AS{asn}", ignore_ipv6=True)
+        print(f"RouteViews AS{asn}: {len(prefixes)} IPv4 prefixes")
+        networks.extend(prefixes)
+    cidrs = list(map(str, ipaddress.collapse_addresses(networks)))
+    print(f"RouteViews: {len(cidrs)} IPv4 CIDRs in candidate union")
+    return {DIRECT_ASN_SOURCE: (json.dumps({"version": 1, "rules": [{"ip_cidr": cidrs}]}, indent=2) + "\n").encode()}
+
+
+def validate_direct_asn_source(data):
+    doc = rules_json(data, DIRECT_ASN_SOURCE, allowed=("ip_cidr",))
+    if doc["version"] != 1 or len(doc["rules"]) != 1:
+        raise ValueError(f"{DIRECT_ASN_SOURCE}: expected a single IPv4 rule in source version 1")
+    cidrs = doc["rules"][0]["ip_cidr"]
+    networks = candidate_ipv4_prefixes(cidrs, DIRECT_ASN_SOURCE)
+    if cidrs != list(map(str, ipaddress.collapse_addresses(networks))):
+        raise ValueError(f"{DIRECT_ASN_SOURCE}: expected a canonical CIDR union")
 
 
 def non_cn_hk_source(networks):
@@ -269,7 +310,8 @@ def build(stage, updates, compiler):
     geoip = {Path("remote") / name: METACUBEX / f"{source}.json"
              for name, source in GEOIP_RULES.items()}
     extra = {Path("remote") / name: DUSTIN / f"{name}.json" for name in DUSTIN_RULES} | geoip
-    if inputs.keys() & (extra.keys() | LEGACY_NAMES | {Path(NON_CN_HK.stem)}):
+    reserved = {Path(path.stem) for path in (NON_CN_HK, DIRECT_ASN_SRS)}
+    if inputs.keys() & (extra.keys() | LEGACY_NAMES | reserved):
         raise ValueError("local source conflicts with a reserved rule name")
     inputs.update(extra)
     networks = []
@@ -303,6 +345,9 @@ def build(stage, updates, compiler):
 
     compile_srs(stage, outputs, compiler, NON_CN_HK.with_suffix(".json"), NON_CN_HK,
                 non_cn_hk_source(networks))
+    direct_asn = source_bytes(DIRECT_ASN_SOURCE, updates)
+    validate_direct_asn_source(direct_asn)
+    compile_srs(stage, outputs, compiler, DIRECT_ASN_SOURCE, DIRECT_ASN_SRS, direct_asn)
 
     for path in (Path("srs"), Path("dat")):
         unmanaged = {file.relative_to(ROOT) for file in (ROOT / path).rglob(f"*.{path.name}")} - outputs.keys()
@@ -344,12 +389,13 @@ def main():
     parser = argparse.ArgumentParser(description="Refresh sources and build sing-box rule sets.")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--refresh", action="store_true", help="Fetch changed upstream blobs before building.")
+    modes.add_argument("--refresh-asn", action="store_true", help="Refresh only the RouteViews IPv4 snapshot before building.")
     modes.add_argument("--check", action="store_true", help="Build offline and fail if committed outputs would change.")
     parser.add_argument("--mosdns-local", action="store_true", help="Export only the local mosdns qname and exclusion lists.")
     parser.add_argument("--compiler", default="hiddify-rules-compile", help="Path to the rules compiler.")
     args = parser.parse_args()
-    if args.mosdns_local and args.refresh:
-        parser.error("--mosdns-local cannot be combined with --refresh")
+    if args.mosdns_local and (args.refresh or args.refresh_asn):
+        parser.error("--mosdns-local cannot be combined with a refresh")
     updates = {}
     if args.refresh:
         updates = refresh_sources(
@@ -357,6 +403,8 @@ def main():
             {f"{name}.json": DUSTIN / f"{name}.json" for name in DUSTIN_RULES},
         )
         updates.update(refresh_geoip_sources())
+    if args.refresh or args.refresh_asn:
+        updates.update(refresh_direct_asn_source())
 
     with TemporaryDirectory(prefix=".rule-build-", dir=ROOT) as directory:
         stage = Path(directory)
