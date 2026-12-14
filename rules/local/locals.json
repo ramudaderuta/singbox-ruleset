@@ -3,562 +3,490 @@
   "rules": [
     {"type": "logical", "mode": "and", "rules": [
       {
+        "domain": [
+          "any3.panasonic.cn",
+          "app.singlewindow.cn",
+          "attachments.office365-net.cn",
+          "autodiscover.cn.panasonic.com",
+          "autodiscover.hk.panasonic.com",
+          "autodiscover.id.panasonic.com",
+          "autodiscover.kh.panasonic.com",
+          "autodiscover.mm.panasonic.com",
+          "autodiscover.ph.panasonic.com",
+          "autodiscover.sg.panasonic.com",
+          "autodiscover.th.panasonic.com",
+          "autodiscover.vn.panasonic.com",
+          "d.symcb.com",
+          "ehelp.c668ee6656bfa450ea160310cfbb1c4fa.cn-shanghai.alicontainer.com",
+          "etax.dalian.chinatax.gov.cn",
+          "etax.shanghai.chinatax.gov.cn",
+          "fuwu.most.gov.cn",
+          "fwwbqy.fwmys.mofcom.gov.cn",
+          "loki.office365.cn",
+          "ocsp.verisign.com",
+          "partner.outlook.cn",
+          "portal.azure.cn",
+          "rdweb.wvd.azure.cn",
+          "s1.symcb.com",
+          "sbf.dalian.chinatax.gov.cn",
+          "shanghai.chinatax.gov.cn",
+          "swapp.singlewindow.cn",
+          "update.singlewindow.cn",
+          "www.chinaport.gov.cn",
+          "www.chinatax.gov.cn",
+          "www.dlhitech.gov.cn",
+          "www.pbc.gov.cn",
+          "www.singlewindow.cn",
+          "www.symauth.com",
+          "zoom.us"
+        ],
+        "domain_suffix": [
+          ".aadrm.com",
+          ".adobe.com",
+          ".adobesign.com",
+          ".akamaiedge.net",
+          ".akamaized.net",
+          ".aliapp.org",
+          ".alibtrip.com",
+          ".alicdn.com",
+          ".aliyun.com",
+          ".and63da.seac.jp",
+          ".asiainfo-sec.com",
+          ".auth.microsoft.cn",
+          ".azure-mobile.cn",
+          ".azure.com",
+          ".box.com",
+          ".box.net",
+          ".boxcdn.net",
+          ".boxcloud.com",
+          ".cdn.office.net",
+          ".chinacloud-mobile.cn",
+          ".chinacloudapi.cn",
+          ".chinacloudapp.cn",
+          ".chinacloudsites.cn",
+          ".cloud.microsoft",
+          ".cloud.panasonicautomotive.com",
+          ".cloudfront.net",
+          ".cn.pewg.panasonic.com",
+          ".cns.sanyo.co.jp",
+          ".corp.tpsemico.com",
+          ".denkogroup.jp",
+          ".dingtalk.cn",
+          ".dingtalk.com",
+          ".dingtalk.net",
+          ".dingtalkapps.com",
+          ".echocdn.com",
+          ".echosign.com",
+          ".gagile.car.panasonic.com",
+          ".gds.panasonic.com",
+          ".glclm.car.panasonic.com",
+          ".hec.privatecloudedition.com",
+          ".hec.privatecloudedition2.com",
+          ".identity.oraclecloud.com",
+          ".intra.mobitera.cn",
+          ".intra.nplc.co.jp",
+          ".intra.panasonic.cn",
+          ".intra.panasonic.com.hk",
+          ".intra.panasonic.com.sg",
+          ".intra.panasonic.com.tw",
+          ".intra.panasonic.hk",
+          ".knowbe4.com",
+          ".live.com",
+          ".mac-j.co.jp",
+          ".mei.co.cn",
+          ".meil2ks.panasonic.com.hk",
+          ".mew.co.jp",
+          ".mew.com",
+          ".microsoft.com",
+          ".microsoftonline.cn",
+          ".microsoftonline.com",
+          ".miraitranslator.com",
+          ".mmedia.jp",
+          ".msauth.cn",
+          ".msauthimages.cn",
+          ".mscs.com.sg",
+          ".msftauth.cn",
+          ".msftauth.net",
+          ".msftauthimages.cn",
+          ".mufg.jp",
+          ".nais-*.com",
+          ".nikkan.co.jp",
+          ".ocs.oraclecloud.com",
+          ".office.com",
+          ".office365.com",
+          ".onmschina.cn",
+          ".outlook.com",
+          ".panasonic-denko.co.jp",
+          ".panasonic-denkois.co.jp",
+          ".panasonic-electric-works.net",
+          ".papcdl.com",
+          ".partner.lync.cn",
+          ".partner.microsoftonline-i.cn",
+          ".partner.microsoftonline-i.net.cn",
+          ".partner.microsoftonline-m-i.cn",
+          ".partner.microsoftonline-m-i.net.cn",
+          ".partner.microsoftonline-m.cn",
+          ".partner.microsoftonline-m.net.cn",
+          ".partner.microsoftonline-p-i.cn",
+          ".partner.microsoftonline-p-i.net.cn",
+          ".partner.microsoftonline-p.cn",
+          ".partner.microsoftonline-p.net.cn",
+          ".partner.microsoftonline.net.cn",
+          ".partner.office365.cn",
+          ".partner.officewebapps.cn",
+          ".partner.outlook.cn",
+          ".pasafilemgr.car.panasonic.com",
+          ".pewsh.local",
+          ".pwapblgz.panasonic.com",
+          ".pwc.com",
+          ".pwst.cn",
+          ".secsuz.sanyo-cn.com",
+          ".sgwcsvc.jp",
+          ".sharepoint.cn",
+          ".skype.com",
+          ".smew.com.cn",
+          ".sunx.co.jp",
+          ".sunx.com",
+          ".trendmicro.com",
+          ".trendmicro.com.cn",
+          ".wilcom.com.cn",
+          ".windowsazure.cn",
+          ".windowsupdate.com",
+          ".yammer.com",
+          ".zoom.us"
+        ],
+        "domain_regex": ["^127\\.0\\.0\\.1$", "^[^.]+$"]
+      },
+      {
         "invert": true,
         "domain": [
-          "10.75.9.129",
-          "132.182.28.251",
-          "133.184.42.62",
-          "133.254.9.172",
           "acrobat.adobe.com",
           "aerepo.cloud.panasonicautomotive.com",
           "am1.cloud.panasonicautomotive.com",
           "app.box.com",
           "ccm1.cloud.panasonicautomotive.com",
           "ccm4.cloud.panasonicautomotive.com",
-          "ced-www.ctmo.mei.co.jp",
-          "cloud-mobile.panasonic.cn",
-          "cloud-pc.panasonic.cn",
-          "cloud-proxy.panasonic.cn",
           "cmew07.cn.pewg.panasonic.com",
-          "crm.apdc.mei.co.jp",
-          "crm1.apdc.mei.co.jp",
-          "crm2.apdc.mei.co.jp",
-          "csp.eds.panasonic.com",
-          "design.cdc.mei.co.jp",
           "dng4.cloud.panasonicautomotive.com",
-          "e-ingbiz.tc.jp.panasonic.com",
-          "e-ingbiz2.tc.jp.panasonic.com",
           "ebstest.cn.pewg.panasonic.com",
-          "fcems.panasonic.cn",
           "git.cloud.panasonicautomotive.com",
           "git2.cloud.panasonicautomotive.com",
-          "ipex1.cedm.ctmo.mei.co.jp",
-          "iweb.mei.co.jp",
           "mail.cn.pewg.panasonic.com",
           "pewc01.cn.pewg.panasonic.com",
           "pewc05.cn.pewg.panasonic.com",
           "pj.sunx.com",
           "portal.intra.panasonic.hk",
           "qm2.cloud.panasonicautomotive.com",
-          "spmail.ped.mei.co.jp",
-          "techno.ced.mei.co.jp",
-          "tgivc1.css.mei.co.jp",
           "vhpmkthdci.hec.privatecloudedition.com",
-          "www.apdc.mei.co.jp",
           "www.cisc.intra.panasonic.hk",
           "www.microsoft.com"
+        ]
+      }
+    ]},
+
+    {"type": "logical", "mode": "and", "rules": [
+      {"domain_suffix": [".eds.panasonic.com", ".is.panasonic.cn", ".jp.panasonic.com", ".mei.co.jp"]},
+      {
+        "invert": true,
+        "domain": [
+          "auth1.is.jp.panasonic.com",
+          "auth1c.is.jp.panasonic.com",
+          "ced-www.ctmo.mei.co.jp",
+          "conf.eds.panasonic.com",
+          "crm.apdc.mei.co.jp",
+          "crm1.apdc.mei.co.jp",
+          "crm2.apdc.mei.co.jp",
+          "csp.eds.panasonic.com",
+          "design.cdc.mei.co.jp",
+          "dscportal.is.panasonic.cn",
+          "e-ingbiz.tc.jp.panasonic.com",
+          "e-ingbiz2.tc.jp.panasonic.com",
+          "extlywac01.palet.jp.panasonic.com",
+          "extlywac02.palet.jp.panasonic.com",
+          "extlyweb01.palet.jp.panasonic.com",
+          "extlyweb02.palet.jp.panasonic.com",
+          "extlywebconf.palet.jp.panasonic.com",
+          "ipex1.cedm.ctmo.mei.co.jp",
+          "it1-auth1.is.jp.panasonic.com",
+          "iweb.mei.co.jp",
+          "lync-ext-web.eds.panasonic.com",
+          "pxai.is.jp.panasonic.com",
+          "spmail.ped.mei.co.jp",
+          "tableau-hr-dev.diya.jp.panasonic.com",
+          "tableau-hr.diya.jp.panasonic.com",
+          "tableau2.is.jp.panasonic.com",
+          "tableau4.is.jp.panasonic.com",
+          "tableau5.is.jp.panasonic.com",
+          "techno.ced.mei.co.jp",
+          "tgivc1.css.mei.co.jp",
+          "uatispcportal.is.panasonic.cn",
+          "ut1-auth1.is.jp.panasonic.com",
+          "ut1-auth1c.is.jp.panasonic.com",
+          "ut1-dcollabo.is.jp.panasonic.com",
+          "ut1-gec.is.jp.panasonic.com",
+          "www.apdc.mei.co.jp",
+          "www.mei.co.jp"
+        ]
+      }
+    ]},
+
+    {"type": "logical", "mode": "and", "rules": [
+      {"domain_regex": [".local$"]},
+      {
+        "invert": true,
+        "domain_regex": ["^133\\.183\\..*\\..*$", "^172\\..*\\..*\\..*$", "^202\\.244\\..*\\..*$"]
+      }
+    ]},
+
+    {"type": "logical", "mode": "and", "rules": [
+      {"domain_regex": ["sanyo\\.co\\.jp$", "sanyo\\.com$"]},
+      {
+        "invert": true,
+        "domain_regex": ["^133\\.183\\..*\\..*$", "^172\\..*\\..*\\..*$", "^202\\.244\\..*\\..*$"]
+      },
+      {"ip_cidr": ["10.0.0.0/8", "127.0.0.1/32", "172.16.0.0/12", "192.168.0.0/16"]}
+    ]},
+
+    {"type": "logical", "mode": "and", "rules": [
+      {
+        "domain_suffix": [".edi.niandc.ne.jp", ".jnx.honda.co.jp"],
+        "domain_regex": [
+          "dx2\\.exnet\\.mitsubishi\\-motors\\.com$",
+          "dx2\\.jnx\\.mitsubishi\\-motors\\.co\\.jp$",
+          "rose\\.exnet\\.mitsubishi\\-motors\\.com$",
+          "rose\\.jnx\\.mitsubishi\\-motors\\.co\\.jp$"
+        ]
+      },
+      {"invert": true, "domain_regex": ["^172\\..*\\..*\\..*$"]},
+      {"ip_cidr": ["0.0.0.0/0", "::/0"]}
+    ]},
+
+    {"type": "logical", "mode": "and", "rules": [
+      {
+        "domain_regex": [
+          "^10\\..*\\..*\\..*$",
+          "^132\\.182\\..*\\..*$",
+          "^133\\.181\\..*\\..*$",
+          "^133\\.182\\..*\\..*$",
+          "^133\\.184\\..*\\..*$",
+          "^133\\.185\\..*\\..*$",
+          "^133\\.254\\..*\\..*$",
+          "^137\\.40\\..*\\..*$",
+          "^157\\.8\\..*\\..*$",
+          "^158\\.118\\..*\\..*$",
+          "^172\\.18\\..*\\..*$",
+          "^172\\.19\\..*\\..*$",
+          "^172\\.25\\.16\\..*$",
+          "^172\\.26\\..*\\..*$",
+          "^172\\.27\\..*\\..*$",
+          "^192\\.168\\..*\\..*$"
+        ]
+      },
+      {
+        "invert": true,
+        "domain_suffix": [".amazonaws.com", ".aws.amazon.com", ".cloud.teamcenter.com", ".siemens.com"],
+        "domain": ["10.75.9.129", "132.182.28.251", "133.184.42.62", "133.254.9.172"]
+      }
+    ]},
+
+    {"type": "logical", "mode": "and", "rules": [
+      {"domain_regex": ["^133\\.183\\..*\\..*$"]},
+      {
+        "invert": true,
+        "domain_suffix": [".amazonaws.com", ".aws.amazon.com", ".cloud.teamcenter.com", ".siemens.com"]
+      },
+      {"ip_cidr": ["0.0.0.0/0", "::/0"]},
+      {"invert": true, "ip_cidr": ["133.183.96.0/19", "133.183.128.0/20"]}
+    ]},
+
+    {"type": "logical", "mode": "and", "rules": [
+      {"domain_regex": ["^172\\..*\\..*\\..*$"]},
+      {
+        "invert": true,
+        "domain_suffix": [".amazonaws.com", ".aws.amazon.com", ".cloud.teamcenter.com", ".siemens.com"]
+      },
+      {"ip_cidr": ["172.16.0.0/12"]}
+    ]},
+
+    {"type": "logical", "mode": "and", "rules": [
+      {"domain_regex": ["^202\\.244\\..*\\..*$"]},
+      {
+        "invert": true,
+        "domain_suffix": [".amazonaws.com", ".aws.amazon.com", ".cloud.teamcenter.com", ".siemens.com"]
+      },
+      {"ip_cidr": ["202.244.202.0/23"]}
+    ]},
+
+    {"type": "logical", "mode": "and", "rules": [
+      {"invert": true, "domain_regex": [".+"]},
+      {
+        "ip_cidr": [
+          "10.0.0.0/8",
+          "127.0.0.1/32",
+          "132.182.0.0/16",
+          "133.181.0.0/16",
+          "133.182.0.0/16",
+          "133.183.0.0/16",
+          "133.184.0.0/15",
+          "133.254.0.0/16",
+          "137.40.0.0/16",
+          "157.8.0.0/16",
+          "158.118.0.0/16",
+          "172.16.0.0/12",
+          "192.168.0.0/16",
+          "202.244.202.0/23"
+        ]
+      },
+      {
+        "invert": true,
+        "ip_cidr": [
+          "10.75.9.129/32",
+          "132.182.28.251/32",
+          "133.183.96.0/19",
+          "133.183.128.0/20",
+          "133.184.42.62/32",
+          "133.254.9.172/32"
+        ]
+      }
+    ]},
+
+    {"type": "logical", "mode": "and", "rules": [
+      {"domain_suffix": [".amazonaws.com", ".aws.amazon.com"]},
+      {
+        "source_ip_cidr": [
+          "10.194.32.0/21",
+          "10.194.40.0/23",
+          "10.194.56.0/23",
+          "10.197.216.0/23",
+          "10.197.218.0/24",
+          "10.197.224.0/23",
+          "10.197.240.0/21",
+          "10.198.26.0/23",
+          "10.198.40.0/22",
+          "10.198.44.0/23",
+          "10.198.48.0/21",
+          "10.198.112.0/22",
+          "10.254.22.0/23",
+          "10.254.57.0/24",
+          "10.254.60.0/23",
+          "10.254.200.0/23",
+          "137.40.143.0/24",
+          "137.40.144.0/24",
+          "137.40.146.0/23",
+          "137.40.158.0/24",
+          "137.40.193.0/24",
+          "137.40.194.0/24",
+          "158.118.62.0/23",
+          "158.118.75.0/24",
+          "158.118.76.0/24",
+          "158.118.85.0/24",
+          "158.118.88.0/24"
+        ]
+      }
+    ]},
+
+    {"type": "logical", "mode": "and", "rules": [
+      {
+        "source_ip_cidr": [
+          "10.39.4.0/24",
+          "10.39.25.0/24",
+          "10.48.24.0/24",
+          "10.48.26.0/23",
+          "10.192.128.0/18",
+          "10.194.24.0/25",
+          "10.194.168.0/22",
+          "10.194.172.0/24",
+          "10.194.184.0/21",
+          "10.194.242.0/24",
+          "10.195.16.0/23",
+          "10.195.32.0/22",
+          "10.195.37.0/24",
+          "10.195.39.0/24",
+          "10.195.40.0/22",
+          "10.195.58.0/24",
+          "10.195.65.0/24",
+          "10.195.66.0/24",
+          "10.195.68.0/24",
+          "10.195.79.0/24",
+          "10.195.81.0/24",
+          "10.195.82.0/24",
+          "10.195.92.0/22",
+          "10.195.112.0/23",
+          "10.197.22.0/23",
+          "10.197.24.0/22",
+          "10.197.28.0/23",
+          "10.197.84.0/22",
+          "10.198.60.0/24",
+          "10.198.224.0/22",
+          "10.254.29.0/24",
+          "10.254.30.0/23",
+          "10.254.36.0/22",
+          "10.254.57.0/24",
+          "10.254.196.0/22",
+          "10.254.227.0/24",
+          "10.254.228.0/23",
+          "10.254.230.0/24",
+          "133.184.15.0/24",
+          "158.118.75.0/24"
         ]
       },
       {"type": "logical", "mode": "or", "rules": [
         {
           "domain": [
-            "any3.panasonic.cn",
-            "app.singlewindow.cn",
-            "attachments.office365-net.cn",
-            "autodiscover.cn.panasonic.com",
-            "autodiscover.hk.panasonic.com",
-            "autodiscover.id.panasonic.com",
-            "autodiscover.kh.panasonic.com",
-            "autodiscover.mm.panasonic.com",
-            "autodiscover.ph.panasonic.com",
-            "autodiscover.sg.panasonic.com",
-            "autodiscover.th.panasonic.com",
-            "autodiscover.vn.panasonic.com",
-            "d.symcb.com",
-            "ehelp.c668ee6656bfa450ea160310cfbb1c4fa.cn-shanghai.alicontainer.com",
-            "etax.dalian.chinatax.gov.cn",
-            "etax.shanghai.chinatax.gov.cn",
-            "fuwu.most.gov.cn",
-            "fwwbqy.fwmys.mofcom.gov.cn",
-            "loki.office365.cn",
-            "ocsp.verisign.com",
-            "partner.outlook.cn",
-            "portal.azure.cn",
-            "rdweb.wvd.azure.cn",
-            "s1.symcb.com",
-            "sbf.dalian.chinatax.gov.cn",
-            "shanghai.chinatax.gov.cn",
-            "swapp.singlewindow.cn",
-            "update.singlewindow.cn",
-            "www.chinaport.gov.cn",
-            "www.chinatax.gov.cn",
-            "www.dlhitech.gov.cn",
-            "www.pbc.gov.cn",
-            "www.singlewindow.cn",
-            "www.symauth.com",
-            "zoom.us"
+            "auth1.is.jp.panasonic.com",
+            "auth1c.is.jp.panasonic.com",
+            "conf.eds.panasonic.com",
+            "extlywac01.palet.jp.panasonic.com",
+            "extlywac02.palet.jp.panasonic.com",
+            "extlyweb01.palet.jp.panasonic.com",
+            "extlyweb02.palet.jp.panasonic.com",
+            "extlywebconf.palet.jp.panasonic.com",
+            "it1-auth1.is.jp.panasonic.com",
+            "lync-ext-web.eds.panasonic.com",
+            "pxai.is.jp.panasonic.com",
+            "tableau-hr-dev.diya.jp.panasonic.com",
+            "tableau-hr.diya.jp.panasonic.com",
+            "tableau2.is.jp.panasonic.com",
+            "tableau5.is.jp.panasonic.com",
+            "ut1-auth1.is.jp.panasonic.com",
+            "ut1-auth1c.is.jp.panasonic.com",
+            "ut1-dcollabo.is.jp.panasonic.com",
+            "ut1-gec.is.jp.panasonic.com",
+            "www.mei.co.jp"
           ],
-          "domain_suffix": [
-            ".aadrm.com",
-            ".adobe.com",
-            ".adobesign.com",
-            ".akamaiedge.net",
-            ".akamaized.net",
-            ".aliapp.org",
-            ".alibtrip.com",
-            ".alicdn.com",
-            ".aliyun.com",
-            ".and63da.seac.jp",
-            ".asiainfo-sec.com",
-            ".auth.microsoft.cn",
-            ".azure-mobile.cn",
-            ".azure.com",
-            ".box.com",
-            ".box.net",
-            ".boxcdn.net",
-            ".boxcloud.com",
-            ".cdn.office.net",
-            ".chinacloud-mobile.cn",
-            ".chinacloudapi.cn",
-            ".chinacloudapp.cn",
-            ".chinacloudsites.cn",
-            ".cloud.microsoft",
-            ".cloud.panasonicautomotive.com",
-            ".cloudfront.net",
-            ".cn.pewg.panasonic.com",
-            ".cns.sanyo.co.jp",
-            ".corp.tpsemico.com",
-            ".denkogroup.jp",
-            ".dingtalk.cn",
-            ".dingtalk.com",
-            ".dingtalk.net",
-            ".dingtalkapps.com",
-            ".echocdn.com",
-            ".echosign.com",
-            ".gagile.car.panasonic.com",
-            ".gds.panasonic.com",
-            ".glclm.car.panasonic.com",
-            ".hec.privatecloudedition.com",
-            ".hec.privatecloudedition2.com",
-            ".identity.oraclecloud.com",
-            ".intra.mobitera.cn",
-            ".intra.nplc.co.jp",
-            ".intra.panasonic.cn",
-            ".intra.panasonic.com.hk",
-            ".intra.panasonic.com.sg",
-            ".intra.panasonic.com.tw",
-            ".intra.panasonic.hk",
-            ".knowbe4.com",
-            ".live.com",
-            ".mac-j.co.jp",
-            ".mei.co.cn",
-            ".meil2ks.panasonic.com.hk",
-            ".mew.co.jp",
-            ".mew.com",
-            ".microsoft.com",
-            ".microsoftonline.cn",
-            ".microsoftonline.com",
-            ".miraitranslator.com",
-            ".mmedia.jp",
-            ".msauth.cn",
-            ".msauthimages.cn",
-            ".mscs.com.sg",
-            ".msftauth.cn",
-            ".msftauth.net",
-            ".msftauthimages.cn",
-            ".mufg.jp",
-            ".nais-*.com",
-            ".nikkan.co.jp",
-            ".ocs.oraclecloud.com",
-            ".office.com",
-            ".office365.com",
-            ".onmschina.cn",
-            ".outlook.com",
-            ".panasonic-denko.co.jp",
-            ".panasonic-denkois.co.jp",
-            ".panasonic-electric-works.net",
-            ".papcdl.com",
-            ".partner.lync.cn",
-            ".partner.microsoftonline-i.cn",
-            ".partner.microsoftonline-i.net.cn",
-            ".partner.microsoftonline-m-i.cn",
-            ".partner.microsoftonline-m-i.net.cn",
-            ".partner.microsoftonline-m.cn",
-            ".partner.microsoftonline-m.net.cn",
-            ".partner.microsoftonline-p-i.cn",
-            ".partner.microsoftonline-p-i.net.cn",
-            ".partner.microsoftonline-p.cn",
-            ".partner.microsoftonline-p.net.cn",
-            ".partner.microsoftonline.net.cn",
-            ".partner.office365.cn",
-            ".partner.officewebapps.cn",
-            ".partner.outlook.cn",
-            ".pasafilemgr.car.panasonic.com",
-            ".pewsh.local",
-            ".pwapblgz.panasonic.com",
-            ".pwc.com",
-            ".pwst.cn",
-            ".secsuz.sanyo-cn.com",
-            ".sgwcsvc.jp",
-            ".sharepoint.cn",
-            ".skype.com",
-            ".smew.com.cn",
-            ".sunx.co.jp",
-            ".sunx.com",
-            ".trendmicro.com",
-            ".trendmicro.com.cn",
-            ".wilcom.com.cn",
-            ".windowsazure.cn",
-            ".windowsupdate.com",
-            ".yammer.com",
-            ".zoom.us"
-          ],
-          "domain_regex": ["^127\\.0\\.0\\.1$", "^[^.]+$"]
+          "domain_suffix": [".edi.niandc.ne.jp", ".jnx.honda.co.jp"],
+          "domain_regex": [
+            "dx2\\.exnet\\.mitsubishi\\-motors\\.com$",
+            "dx2\\.jnx\\.mitsubishi\\-motors\\.co\\.jp$",
+            "rose\\.exnet\\.mitsubishi\\-motors\\.com$",
+            "rose\\.jnx\\.mitsubishi\\-motors\\.co\\.jp$",
+            "sanyo\\.co\\.jp$",
+            "sanyo\\.com$"
+          ]
         },
-
         {"type": "logical", "mode": "and", "rules": [
-          {
-            "domain_suffix": [".eds.panasonic.com", ".is.panasonic.cn", ".jp.panasonic.com", ".mei.co.jp"]
-          },
+          {"domain_suffix": [".panasonic.cn"]},
           {
             "invert": true,
             "domain": [
-              "auth1.is.jp.panasonic.com",
-              "auth1c.is.jp.panasonic.com",
-              "conf.eds.panasonic.com",
+              "cloud-mobile.panasonic.cn",
+              "cloud-pc.panasonic.cn",
+              "cloud-proxy.panasonic.cn",
               "dscportal.is.panasonic.cn",
-              "extlywac01.palet.jp.panasonic.com",
-              "extlywac02.palet.jp.panasonic.com",
-              "extlyweb01.palet.jp.panasonic.com",
-              "extlyweb02.palet.jp.panasonic.com",
-              "extlywebconf.palet.jp.panasonic.com",
-              "it1-auth1.is.jp.panasonic.com",
-              "lync-ext-web.eds.panasonic.com",
-              "pxai.is.jp.panasonic.com",
-              "tableau-hr-dev.diya.jp.panasonic.com",
-              "tableau-hr.diya.jp.panasonic.com",
-              "tableau2.is.jp.panasonic.com",
-              "tableau4.is.jp.panasonic.com",
-              "tableau5.is.jp.panasonic.com",
-              "uatispcportal.is.panasonic.cn",
-              "ut1-auth1.is.jp.panasonic.com",
-              "ut1-auth1c.is.jp.panasonic.com",
-              "ut1-dcollabo.is.jp.panasonic.com",
-              "ut1-gec.is.jp.panasonic.com",
-              "www.mei.co.jp"
+              "fcems.panasonic.cn",
+              "uatispcportal.is.panasonic.cn"
             ]
           }
         ]},
-
         {"type": "logical", "mode": "and", "rules": [
-          {"domain_suffix": [".amazonaws.com", ".aws.amazon.com"]},
-          {
-            "source_ip_cidr": [
-              "10.194.32.0/21",
-              "10.194.40.0/23",
-              "10.194.56.0/23",
-              "10.197.216.0/23",
-              "10.197.218.0/24",
-              "10.197.224.0/23",
-              "10.197.240.0/21",
-              "10.198.26.0/23",
-              "10.198.40.0/22",
-              "10.198.44.0/23",
-              "10.198.48.0/21",
-              "10.198.112.0/22",
-              "10.254.22.0/23",
-              "10.254.57.0/24",
-              "10.254.60.0/23",
-              "10.254.200.0/23",
-              "137.40.143.0/24",
-              "137.40.144.0/24",
-              "137.40.146.0/23",
-              "137.40.158.0/24",
-              "137.40.193.0/24",
-              "137.40.194.0/24",
-              "158.118.62.0/23",
-              "158.118.75.0/24",
-              "158.118.76.0/24",
-              "158.118.85.0/24",
-              "158.118.88.0/24"
-            ]
-          }
-        ]},
-
-        {"type": "logical", "mode": "and", "rules": [
-          {
-            "source_ip_cidr": [
-              "10.39.4.0/24",
-              "10.39.25.0/24",
-              "10.48.24.0/24",
-              "10.48.26.0/23",
-              "10.192.128.0/18",
-              "10.194.24.0/25",
-              "10.194.168.0/22",
-              "10.194.172.0/24",
-              "10.194.184.0/21",
-              "10.194.242.0/24",
-              "10.195.16.0/23",
-              "10.195.32.0/22",
-              "10.195.37.0/24",
-              "10.195.39.0/24",
-              "10.195.40.0/22",
-              "10.195.58.0/24",
-              "10.195.65.0/24",
-              "10.195.66.0/24",
-              "10.195.68.0/24",
-              "10.195.79.0/24",
-              "10.195.81.0/24",
-              "10.195.82.0/24",
-              "10.195.92.0/22",
-              "10.195.112.0/23",
-              "10.197.22.0/23",
-              "10.197.24.0/22",
-              "10.197.28.0/23",
-              "10.197.84.0/22",
-              "10.198.60.0/24",
-              "10.198.224.0/22",
-              "10.254.29.0/24",
-              "10.254.30.0/23",
-              "10.254.36.0/22",
-              "10.254.57.0/24",
-              "10.254.196.0/22",
-              "10.254.227.0/24",
-              "10.254.228.0/23",
-              "10.254.230.0/24",
-              "133.184.15.0/24",
-              "158.118.75.0/24"
-            ]
-          },
-          {"type": "logical", "mode": "or", "rules": [
-            {
-              "domain": [
-                "auth1.is.jp.panasonic.com",
-                "auth1c.is.jp.panasonic.com",
-                "conf.eds.panasonic.com",
-                "extlywac01.palet.jp.panasonic.com",
-                "extlywac02.palet.jp.panasonic.com",
-                "extlyweb01.palet.jp.panasonic.com",
-                "extlyweb02.palet.jp.panasonic.com",
-                "extlywebconf.palet.jp.panasonic.com",
-                "it1-auth1.is.jp.panasonic.com",
-                "lync-ext-web.eds.panasonic.com",
-                "pxai.is.jp.panasonic.com",
-                "tableau-hr-dev.diya.jp.panasonic.com",
-                "tableau-hr.diya.jp.panasonic.com",
-                "tableau2.is.jp.panasonic.com",
-                "tableau5.is.jp.panasonic.com",
-                "ut1-auth1.is.jp.panasonic.com",
-                "ut1-auth1c.is.jp.panasonic.com",
-                "ut1-dcollabo.is.jp.panasonic.com",
-                "ut1-gec.is.jp.panasonic.com",
-                "www.mei.co.jp"
-              ]
-            },
-            {
-              "domain_suffix": [".edi.niandc.ne.jp", ".jnx.honda.co.jp"],
-              "domain_regex": [
-                "dx2\\.exnet\\.mitsubishi\\-motors\\.com$",
-                "dx2\\.jnx\\.mitsubishi\\-motors\\.co\\.jp$",
-                "rose\\.exnet\\.mitsubishi\\-motors\\.com$",
-                "rose\\.jnx\\.mitsubishi\\-motors\\.co\\.jp$"
-              ]
-            },
-            {"type": "logical", "mode": "and", "rules": [
-              {
-                "domain_regex": ["^133\\.183\\..*\\..*$", "^172\\..*\\..*\\..*$", "^202\\.244\\..*\\..*$"]
-              },
-              {
-                "invert": true,
-                "domain_suffix": [".amazonaws.com", ".aws.amazon.com", ".cloud.teamcenter.com", ".siemens.com"]
-              }
-            ]},
-            {"domain_regex": ["sanyo\\.co\\.jp$", "sanyo\\.com$"]},
-            {"type": "logical", "mode": "and", "rules": [
-              {"domain_suffix": [".panasonic.cn"]},
-              {"invert": true, "domain": ["dscportal.is.panasonic.cn", "uatispcportal.is.panasonic.cn"]}
-            ]}
-          ]}
-        ]},
-
-        {"type": "logical", "mode": "and", "rules": [
-          {
-            "invert": true,
-            "domain_regex": ["^133\\.183\\..*\\..*$", "^172\\..*\\..*\\..*$", "^202\\.244\\..*\\..*$"]
-          },
-          {"type": "logical", "mode": "or", "rules": [
-            {"domain_regex": [".local$"]},
-            {"type": "logical", "mode": "and", "rules": [
-              {"domain_regex": ["sanyo\\.co\\.jp$", "sanyo\\.com$"]},
-              {"ip_cidr": ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.1/32"]}
-            ]}
-          ]}
-        ]},
-
-        {"type": "logical", "mode": "and", "rules": [
-          {"ip_cidr": ["0.0.0.0/0", "::/0"]},
-          {"type": "logical", "mode": "or", "rules": [
-            {"type": "logical", "mode": "and", "rules": [
-              {
-                "domain_suffix": [".edi.niandc.ne.jp", ".jnx.honda.co.jp"],
-                "domain_regex": [
-                  "dx2\\.exnet\\.mitsubishi\\-motors\\.com$",
-                  "dx2\\.jnx\\.mitsubishi\\-motors\\.co\\.jp$",
-                  "rose\\.exnet\\.mitsubishi\\-motors\\.com$",
-                  "rose\\.jnx\\.mitsubishi\\-motors\\.co\\.jp$"
-                ]
-              },
-              {"invert": true, "domain_regex": ["^172\\..*\\..*\\..*$"]}
-            ]},
-            {"type": "logical", "mode": "and", "rules": [
-              {"domain_regex": ["^133\\.183\\..*\\..*$"]},
-              {
-                "invert": true,
-                "domain_suffix": [".amazonaws.com", ".aws.amazon.com", ".cloud.teamcenter.com", ".siemens.com"]
-              },
-              {"invert": true, "ip_cidr": ["133.183.96.0/19", "133.183.128.0/20"]}
-            ]}
-          ]}
-        ]},
-
-        {"type": "logical", "mode": "and", "rules": [
+          {"domain_regex": ["^133\\.183\\..*\\..*$", "^172\\..*\\..*\\..*$", "^202\\.244\\..*\\..*$"]},
           {
             "invert": true,
             "domain_suffix": [".amazonaws.com", ".aws.amazon.com", ".cloud.teamcenter.com", ".siemens.com"]
-          },
-          {"type": "logical", "mode": "or", "rules": [
-            {
-              "domain_regex": [
-                "^10\\..*\\..*\\..*$",
-                "^132\\.182\\..*\\..*$",
-                "^133\\.181\\..*\\..*$",
-                "^133\\.182\\..*\\..*$",
-                "^133\\.184\\..*\\..*$",
-                "^133\\.185\\..*\\..*$",
-                "^133\\.254\\..*\\..*$",
-                "^137\\.40\\..*\\..*$",
-                "^157\\.8\\..*\\..*$",
-                "^158\\.118\\..*\\..*$",
-                "^172\\.18\\..*\\..*$",
-                "^172\\.19\\..*\\..*$",
-                "^172\\.25\\.16\\..*$",
-                "^172\\.26\\..*\\..*$",
-                "^172\\.27\\..*\\..*$",
-                "^192\\.168\\..*\\..*$"
-              ]
-            },
-            {"type": "logical", "mode": "and", "rules": [
-              {"domain_regex": ["^172\\..*\\..*\\..*$"]},
-              {"ip_cidr": ["172.16.0.0/12"]}
-            ]},
-            {"type": "logical", "mode": "and", "rules": [
-              {"domain_regex": ["^202\\.244\\..*\\..*$"]},
-              {"ip_cidr": ["202.244.202.0/23"]}
-            ]}
-          ]}
+          }
         ]},
-
         {"type": "logical", "mode": "and", "rules": [
           {"invert": true, "domain_regex": [".+"]},
-          {
-            "invert": true,
-            "ip_cidr": ["10.75.9.129/32", "132.182.28.251/32", "133.184.42.62/32", "133.254.9.172/32"]
-          },
-          {"type": "logical", "mode": "or", "rules": [
-            {
-              "ip_cidr": [
-                "10.0.0.0/8",
-                "127.0.0.1/32",
-                "132.182.0.0/16",
-                "133.181.0.0/16",
-                "133.182.0.0/16",
-                "133.184.0.0/15",
-                "133.254.0.0/16",
-                "137.40.0.0/16",
-                "157.8.0.0/16",
-                "158.118.0.0/16",
-                "172.16.0.0/12",
-                "192.168.0.0/16",
-                "202.244.202.0/23"
-              ]
-            },
-            {"type": "logical", "mode": "and", "rules": [
-              {"ip_cidr": ["133.183.0.0/16"]},
-              {"invert": true, "ip_cidr": ["133.183.96.0/19", "133.183.128.0/20"]}
-            ]}
-          ]}
-        ]}
-      ]}
-    ]},
-
-    {"type": "logical", "mode": "and", "rules": [
-      {"invert": true, "domain_regex": [".+"]},
-      {"type": "logical", "mode": "or", "rules": [
-        {"type": "logical", "mode": "and", "rules": [
-          {
-            "invert": true,
-            "ip_cidr": ["10.75.9.129/32", "132.182.28.251/32", "133.184.42.62/32", "133.254.9.172/32"]
-          },
-          {"type": "logical", "mode": "or", "rules": [
-            {
-              "ip_cidr": [
-                "10.0.0.0/8",
-                "127.0.0.1/32",
-                "132.182.0.0/16",
-                "133.181.0.0/16",
-                "133.182.0.0/16",
-                "133.184.0.0/15",
-                "133.254.0.0/16",
-                "137.40.0.0/16",
-                "157.8.0.0/16",
-                "158.118.0.0/16",
-                "172.16.0.0/12",
-                "192.168.0.0/16",
-                "202.244.202.0/23"
-              ]
-            },
-            {"type": "logical", "mode": "and", "rules": [
-              {"ip_cidr": ["133.183.0.0/16"]},
-              {"invert": true, "ip_cidr": ["133.183.96.0/19", "133.183.128.0/20"]}
-            ]}
-          ]}
-        ]},
-
-        {"type": "logical", "mode": "and", "rules": [
-          {
-            "source_ip_cidr": [
-              "10.39.4.0/24",
-              "10.39.25.0/24",
-              "10.48.24.0/24",
-              "10.48.26.0/23",
-              "10.192.128.0/18",
-              "10.194.24.0/25",
-              "10.194.168.0/22",
-              "10.194.172.0/24",
-              "10.194.184.0/21",
-              "10.194.242.0/24",
-              "10.195.16.0/23",
-              "10.195.32.0/22",
-              "10.195.37.0/24",
-              "10.195.39.0/24",
-              "10.195.40.0/22",
-              "10.195.58.0/24",
-              "10.195.65.0/24",
-              "10.195.66.0/24",
-              "10.195.68.0/24",
-              "10.195.79.0/24",
-              "10.195.81.0/24",
-              "10.195.82.0/24",
-              "10.195.92.0/22",
-              "10.195.112.0/23",
-              "10.197.22.0/23",
-              "10.197.24.0/22",
-              "10.197.28.0/23",
-              "10.197.84.0/22",
-              "10.198.60.0/24",
-              "10.198.224.0/22",
-              "10.254.29.0/24",
-              "10.254.30.0/23",
-              "10.254.36.0/22",
-              "10.254.57.0/24",
-              "10.254.196.0/22",
-              "10.254.227.0/24",
-              "10.254.228.0/23",
-              "10.254.230.0/24",
-              "133.184.15.0/24",
-              "158.118.75.0/24"
-            ]
-          },
           {"ip_cidr": ["133.183.0.0/16", "172.0.0.0/8", "202.244.0.0/16"]}
         ]}
       ]}

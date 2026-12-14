@@ -28,21 +28,26 @@ already resolves overlap.
 They classify explicit destinations only, not `route.final`.
 Source networks match the address visible to the inbound. If a choice depends
 on a DNS result that the router does not have, neither rule set claims it.
-Each source has one dual-stack `/0` test, scoped to branches that need to
-check whether a destination IP is known. It is not a catch-all route.
+The dual-stack `/0` checks require a known destination address; they are
+not catch-all routes.
 
 ### Editing the local routing lists
 
-- In `locals.json`, the first top-level rule handles hostnames. Its first
-  `invert` vetoes exact names covered by a suffix or pattern, including
-  numeric strings. The second rule handles bare addresses only, with a
-  separate source-network alternative. Never apply a bare-IP exception
-  to a hostname merely because it resolves to that address.
-- The hostname OR group starts with ordinary names and suffixes, then
-  suffix exceptions, AWS source ranges and office-specific rules. The
-  remaining branches handle local/Sanyo names, supplier and numeric-looking
-  names. A source-specific match is an alternative, not a
-  global permission requirement.
+Edit [locals.json](rules/local/locals.json) directly. It is native v5 JSON:
+the build compiles it to SRS without rewriting the rules. Top-level entries
+are alternatives. An exception applies only within its own AND group.
+
+- The first two entries cover ordinary and corporate names. Keep exact
+  exceptions beside their matching suffixes. Check other groups before
+  adding a broader suffix: a match in any group still permits DIRECT.
+- Local, supplier and numeric hostname rules follow. A resolved hostname
+  can have a destination IP without being a bare IP.
+- For bare destinations find the inverted `.+` guard followed by the
+  allowed CIDRs and their exceptions. Keep short exclusion lists rather
+  than expanding large ranges into many fragments.
+- The final two entries are source-specific (AWS, then office). The office
+  source list is shared by all its alternatives, including extra bare IPs.
+
 - In `shs.json`, edit ordinary destinations first, then Panasonic exceptions,
   DNS-dependent cases and finally bare IPs. Keep the inverted `.+` domain
   test on bare-IP branches: a hostname with a known address is not a bare IP.
