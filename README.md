@@ -32,6 +32,22 @@ on a DNS result that the router does not have, neither rule set claims it.
 Each source has one dual-stack `/0` test, scoped to branches that need to
 check whether a destination IP is known. It is not a catch-all route.
 
+### Editing the local routing lists
+
+- In `locals.json`, the first `invert` list is a global veto. Keep it first:
+  the DNS exporter also reads it. Remove withdrawn names from positive
+  lists, but keep the veto if a suffix or pattern could still match them.
+- The following OR group starts with ordinary names and suffixes, then
+  suffix exceptions, AWS source ranges and office-specific rules. The
+  remaining branches handle local/Sanyo names, supplier and numeric-looking
+  names, then bare IPs. A source-specific match is an alternative, not a
+  global permission requirement.
+- In `shs.json`, edit ordinary destinations first, then Panasonic exceptions,
+  DNS-dependent cases and finally bare IPs. Keep the inverted `.+` domain
+  test on bare-IP branches: a hostname with a known address is not a bare IP.
+- A leading dot matches subdomains only. Do not replace numeric-looking
+  hostname patterns with CIDRs: a hostname can arrive before its IP is known.
+
 For mosdns, regenerate the text lists without compiling SRS with
 `python3 scripts/update_rules.py --mosdns-local` (add `--check` to check for
 stale outputs). Load `dat/locals.dat`, `dat/shs.dat` and

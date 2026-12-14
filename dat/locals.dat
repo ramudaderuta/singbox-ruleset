@@ -177,18 +177,14 @@ regexp:\.windowsupdate\.com$
 regexp:\.yammer\.com$
 regexp:\.zoom\.us$
 regexp:^10\..*\..*\..*$
-regexp:^10\.75\.9\.129$
 regexp:^127\.0\.0\.1$
 regexp:^132\.182\..*\..*$
-regexp:^132\.182\.28\.251$
 regexp:^133\.181\..*\..*$
 regexp:^133\.182\..*\..*$
 regexp:^133\.183\..*\..*$
 regexp:^133\.184\..*\..*$
-regexp:^133\.184\.42\.62$
 regexp:^133\.185\..*\..*$
 regexp:^133\.254\..*\..*$
-regexp:^133\.254\.9\.172$
 regexp:^137\.40\..*\..*$
 regexp:^157\.8\..*\..*$
 regexp:^158\.118\..*\..*$
@@ -200,8 +196,6 @@ regexp:^172\.26\..*\..*$
 regexp:^172\.27\..*\..*$
 regexp:^192\.168\..*\..*$
 regexp:^202\.244\..*\..*$
-regexp:^210\.76\.97\.54$
-regexp:^221\.224\.90\.165$
 regexp:^[^.]+$
 regexp:dx2\.exnet\.mitsubishi\-motors\.com$
 regexp:dx2\.jnx\.mitsubishi\-motors\.co\.jp$

@@ -2,131 +2,6 @@
   "version": 5,
   "rules": [
     {
-      "type": "logical",
-      "mode": "and",
-      "rules": [
-        {
-          "ip_cidr": ["0.0.0.0/0", "::/0"]
-        },
-        {
-          "type": "logical",
-          "mode": "or",
-          "rules": [
-            {
-              "type": "logical",
-              "mode": "and",
-              "rules": [
-                {
-                  "domain_regex": ["^172\\..*\\..*\\..*$"]
-                },
-                {
-                  "ip_cidr": ["172.16.0.0/12"],
-                  "invert": true
-                }
-              ]
-            },
-            {
-              "type": "logical",
-              "mode": "and",
-              "rules": [
-                {
-                  "domain_regex": ["^202\\.244\\..*\\..*$"]
-                },
-                {
-                  "ip_cidr": ["202.244.202.0/23"],
-                  "invert": true
-                }
-              ]
-            },
-            {
-              "type": "logical",
-              "mode": "and",
-              "rules": [
-                {
-                  "domain_regex": ["sanyo\\.co\\.jp$"]
-                },
-                {
-                  "ip_cidr": [
-                    "10.0.0.0/8",
-                    "172.16.0.0/12",
-                    "192.168.0.0/16",
-                    "127.0.0.1/32"
-                  ],
-                  "invert": true
-                }
-              ]
-            },
-            {
-              "type": "logical",
-              "mode": "and",
-              "rules": [
-                {
-                  "domain_regex": ["sanyo\\.com$"]
-                },
-                {
-                  "ip_cidr": [
-                    "10.0.0.0/8",
-                    "172.16.0.0/12",
-                    "192.168.0.0/16",
-                    "127.0.0.1/32"
-                  ],
-                  "invert": true
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "logical",
-      "mode": "and",
-      "rules": [
-        {
-          "domain_regex": ["^133\\.183\\..*\\..*$"]
-        },
-        {
-          "ip_cidr": ["133.183.96.0/19", "133.183.128.0/20"]
-        }
-      ]
-    },
-    {
-      "type": "logical",
-      "mode": "and",
-      "rules": [
-        {
-          "domain_suffix": [".panasonic.cn"]
-        },
-        {
-          "domain": [
-            "any3.panasonic.cn",
-            "cloud-mobile.panasonic.cn",
-            "cloud-pc.panasonic.cn",
-            "cloud-proxy.panasonic.cn",
-            "fcems.panasonic.cn"
-          ],
-          "domain_suffix": [".intra.panasonic.cn", ".is.panasonic.cn"],
-          "domain_regex": [
-            "^10\\..*\\..*\\..*$",
-            "^132\\.182\\..*\\..*$",
-            "^133\\.181\\..*\\..*$",
-            "^133\\.182\\..*\\..*$",
-            "^133\\.183\\..*\\..*$",
-            "^133\\.184\\..*\\..*$",
-            "^133\\.185\\..*\\..*$",
-            "^133\\.254\\..*\\..*$",
-            "^137\\.40\\..*\\..*$",
-            "^157\\.8\\..*\\..*$",
-            "^158\\.118\\..*\\..*$",
-            "^172\\..*\\..*\\..*$",
-            "^192\\.168\\..*\\..*$",
-            "^202\\.244\\..*\\..*$"
-          ],
-          "invert": true
-        }
-      ]
-    },
-    {
       "domain": [
         "auth1.is.jp.panasonic.com",
         "auth1c.is.jp.panasonic.com",
@@ -159,116 +34,69 @@
         "ut1-gec.is.jp.panasonic.com",
         "www.mei.co.jp"
       ],
-      "domain_suffix": [
-        ".amazonaws.com",
-        ".aws.amazon.com",
-        ".cloud.teamcenter.com",
-        ".siemens.com"
-      ]
+      "domain_suffix": [".amazonaws.com", ".aws.amazon.com", ".cloud.teamcenter.com", ".siemens.com"]
     },
-    {
-      "type": "logical",
-      "mode": "and",
-      "rules": [
-        {
-          "domain_regex": [".+"],
-          "invert": true
-        },
-        {
-          "type": "logical",
-          "mode": "or",
-          "rules": [
-            {
-              "type": "logical",
-              "mode": "and",
-              "rules": [
-                {
-                  "ip_cidr": ["172.0.0.0/8"]
-                },
-                {
-                  "ip_cidr": [
-                    "10.0.0.0/8",
-                    "127.0.0.1/32",
-                    "132.182.0.0/16",
-                    "133.181.0.0/16",
-                    "133.182.0.0/16",
-                    "133.184.0.0/15",
-                    "133.254.0.0/16",
-                    "137.40.0.0/16",
-                    "157.8.0.0/16",
-                    "158.118.0.0/16",
-                    "172.16.0.0/12",
-                    "192.168.0.0/16",
-                    "210.76.97.54/32",
-                    "221.224.90.165/32"
-                  ],
-                  "invert": true
-                }
-              ]
-            },
-            {
-              "type": "logical",
-              "mode": "and",
-              "rules": [
-                {
-                  "ip_cidr": ["133.183.0.0/16"]
-                },
-                {
-                  "ip_cidr": ["133.183.96.0/19", "133.183.128.0/20"]
-                },
-                {
-                  "ip_cidr": [
-                    "10.0.0.0/8",
-                    "127.0.0.1/32",
-                    "132.182.0.0/16",
-                    "133.181.0.0/16",
-                    "133.182.0.0/16",
-                    "133.184.0.0/15",
-                    "133.254.0.0/16",
-                    "137.40.0.0/16",
-                    "157.8.0.0/16",
-                    "158.118.0.0/16",
-                    "172.0.0.0/8",
-                    "192.168.0.0/16",
-                    "210.76.97.54/32",
-                    "221.224.90.165/32"
-                  ],
-                  "invert": true
-                }
-              ]
-            },
-            {
-              "type": "logical",
-              "mode": "and",
-              "rules": [
-                {
-                  "ip_cidr": ["202.244.0.0/16"]
-                },
-                {
-                  "ip_cidr": [
-                    "10.0.0.0/8",
-                    "127.0.0.1/32",
-                    "132.182.0.0/16",
-                    "133.181.0.0/16",
-                    "133.182.0.0/15",
-                    "133.184.0.0/15",
-                    "133.254.0.0/16",
-                    "137.40.0.0/16",
-                    "157.8.0.0/16",
-                    "158.118.0.0/16",
-                    "172.0.0.0/8",
-                    "192.168.0.0/16",
-                    "202.244.202.0/23",
-                    "210.76.97.54/32",
-                    "221.224.90.165/32"
-                  ],
-                  "invert": true
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
+
+    {"type": "logical", "mode": "and", "rules": [
+      {"domain_suffix": [".panasonic.cn"]},
+      {
+        "invert": true,
+        "domain": [
+          "any3.panasonic.cn",
+          "cloud-mobile.panasonic.cn",
+          "cloud-pc.panasonic.cn",
+          "cloud-proxy.panasonic.cn",
+          "fcems.panasonic.cn"
+        ],
+        "domain_suffix": [".intra.panasonic.cn", ".is.panasonic.cn"],
+        "domain_regex": [
+          "^10\\..*\\..*\\..*$",
+          "^132\\.182\\..*\\..*$",
+          "^133\\.181\\..*\\..*$",
+          "^133\\.182\\..*\\..*$",
+          "^133\\.183\\..*\\..*$",
+          "^133\\.184\\..*\\..*$",
+          "^133\\.185\\..*\\..*$",
+          "^133\\.254\\..*\\..*$",
+          "^137\\.40\\..*\\..*$",
+          "^157\\.8\\..*\\..*$",
+          "^158\\.118\\..*\\..*$",
+          "^172\\..*\\..*\\..*$",
+          "^192\\.168\\..*\\..*$",
+          "^202\\.244\\..*\\..*$"
+        ]
+      }
+    ]},
+
+    {"type": "logical", "mode": "and", "rules": [
+      {"domain_regex": ["^133\\.183\\..*\\..*$"]},
+      {"ip_cidr": ["133.183.96.0/19", "133.183.128.0/20"]}
+    ]},
+
+    {"type": "logical", "mode": "and", "rules": [
+      {"ip_cidr": ["0.0.0.0/0", "::/0"]},
+      {"type": "logical", "mode": "or", "rules": [
+        {"type": "logical", "mode": "and", "rules": [
+          {"domain_regex": ["^172\\..*\\..*\\..*$"]},
+          {"invert": true, "ip_cidr": ["172.16.0.0/12"]}
+        ]},
+
+        {"type": "logical", "mode": "and", "rules": [
+          {"domain_regex": ["^202\\.244\\..*\\..*$"]},
+          {"invert": true, "ip_cidr": ["202.244.202.0/23"]}
+        ]},
+
+        {"type": "logical", "mode": "and", "rules": [
+          {"domain_regex": ["sanyo\\.co\\.jp$", "sanyo\\.com$"]},
+          {"invert": true, "ip_cidr": ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.1/32"]}
+        ]}
+      ]}
+    ]},
+
+    {"type": "logical", "mode": "and", "rules": [
+      {"invert": true, "domain_regex": [".+"]},
+      {"ip_cidr": ["133.183.96.0/19", "133.183.128.0/20", "172.0.0.0/8", "202.244.0.0/16"]},
+      {"invert": true, "ip_cidr": ["172.16.0.0/12", "202.244.202.0/23"]}
+    ]}
   ]
 }
