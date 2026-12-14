@@ -1,7 +1,7 @@
 # singbox-ruleset
 
-Sing-box rule sets with editable sources, reproducible SRS binaries, and
-plain-text DAT exports. Use the files under `srs/` for sing-box subscriptions.
+Sing-box rule sets with editable JSON sources and reproducible SRS binaries.
+Use `srs/` for subscriptions. DAT exports and mosdns integration are retired.
 
 ## Repository layout
 
@@ -10,10 +10,9 @@ plain-text DAT exports. Use the files under `srs/` for sing-box subscriptions.
 | [`rules/local/`](rules/local/) | Hand-maintained rules, such as the Steam and Epic download CDNs in `game-cdn.json`. |
 | [`rules/upstream/`](rules/upstream/) | Snapshots fetched from upstream; do not edit them by hand. |
 | [`srs/`](srs/) | Published sing-box binary rule sets. |
-| [`dat/`](dat/) | Published line-based exports (domain rules and CIDRs, not binary GeoSite files). |
 | [`scripts/`](scripts/) | Source refresh, validation, compiler installation, and build. |
 
-The remaining SRS and DAT paths stay unchanged, including `srs/remote/{ads,cn,cnip,proxy}.srs`,
+The remaining SRS paths stay unchanged, including `srs/remote/{ads,cn,cnip,proxy}.srs`,
 `srs/private-ip.srs`, `srs/game-cdn.srs`, and `srs/pt-site.srs`. The old root JSON
 files now live under `rules/local/`; the old `remote/*.json` files live under
 `rules/upstream/dustinwin/`. `cnc-ipv4` and `globalMedia` are frozen legacy
@@ -34,13 +33,15 @@ check whether a destination IP is known. It is not a catch-all route.
 
 ### Editing the local routing lists
 
-- In `locals.json`, the first `invert` list is a global veto. Keep it first:
-  the DNS exporter also reads it. Remove withdrawn names from positive
-  lists, but keep the veto if a suffix or pattern could still match them.
-- The following OR group starts with ordinary names and suffixes, then
+- In `locals.json`, the first top-level rule handles hostnames. Its first
+  `invert` vetoes exact names covered by a suffix or pattern, including
+  numeric strings. The second rule handles bare addresses only, with a
+  separate source-network alternative. Never apply a bare-IP exception
+  to a hostname merely because it resolves to that address.
+- The hostname OR group starts with ordinary names and suffixes, then
   suffix exceptions, AWS source ranges and office-specific rules. The
   remaining branches handle local/Sanyo names, supplier and numeric-looking
-  names, then bare IPs. A source-specific match is an alternative, not a
+  names. A source-specific match is an alternative, not a
   global permission requirement.
 - In `shs.json`, edit ordinary destinations first, then Panasonic exceptions,
   DNS-dependent cases and finally bare IPs. Keep the inverted `.+` domain
@@ -48,16 +49,8 @@ check whether a destination IP is known. It is not a catch-all route.
 - A leading dot matches subdomains only. Do not replace numeric-looking
   hostname patterns with CIDRs: a hostname can arrive before its IP is known.
 
-For mosdns, regenerate the text lists without compiling SRS with
-`python3 scripts/update_rules.py --mosdns-local` (add `--check` to check for
-stale outputs). Load `dat/locals.dat`, `dat/shs.dat` and
-`dat/locals-excluded.dat` as `domain_set` files. In **Direct domains → CN**,
-match the two positive lists together and exclude the third list in that
-same rule (`!qname $locals_excluded_set`). This keeps a removed exact name
-from being picked up again by a parent suffix or regex. Apply the exclusion
-only to the PAC lists, not to independently maintained CN rules. IP-only
-destinations and other traffic-routing guards are not DNS rules. A
-leading-dot suffix still excludes the bare domain.
+These two routing sets are SRS-only builds. Hiddify DNS uses separate
+`dns-cn-query` and `dns-reject` sources; editing a route does not update DNS.
 
 The old `locals-web`, `locals-ip`, `shs-web`, and `shs-ip` sources and exports
 have been removed. Migrate consumers separately; the new rule sets
@@ -92,17 +85,14 @@ The two approved DNS snapshots are published separately:
 | [dns-reject.json](rules/local/dns-reject.json) | [dns-reject.srs](srs/dns-reject.srs) | Matches names for the DNS rejection rule, including the merged reverse-lookup suffixes. |
 
 These are DNS matchers, not connection-routing sets. The caller still sets
-the DNS action and order. They have no DAT export: flattening the CN
-matcher would lose its scoped exclusions. The existing DAT exports for
-`locals`, `shs`, and `locals-excluded` are unchanged.
+the DNS action and order.
 
 ## FakeIP exclusions
 
 - **Editable JSON:** [`rules/local/fake-ip-filter.json`](rules/local/fake-ip-filter.json)
 - **SRS v2:** [`srs/fake-ip-filter.srs`](srs/fake-ip-filter.srs)
-- **Text:** [`dat/fake-ip-filter.dat`](dat/fake-ip-filter.dat)
 
-The JSON is the single source for both exports. It contains entries imported
+The JSON is the single source for the SRS build. It contains entries imported
 from the [v2fly NTP](https://github.com/v2fly/domain-list-community/blob/master/data/category-ntp)
 and [STUN](https://github.com/v2fly/domain-list-community/blob/master/data/category-stun)
 lists (including NTP regional entries), plus locally reviewed LAN suffixes
@@ -149,8 +139,8 @@ and are saved unchanged in [`rules/upstream/MetaCubeX/`](rules/upstream/MetaCube
 
 | GeoIP input | Published artifacts |
 | --- | --- |
-| `cn.json` | `srs/remote/cnip.srs`, `dat/remote/cnip.dat` |
-| `hk.json` | `srs/remote/hkip.srs`, `dat/remote/hkip.dat` |
+| `cn.json` | `srs/remote/cnip.srs` |
+| `hk.json` | `srs/remote/hkip.srs` |
 | Both snapshots | `srs/dns-non-cn-hk.srs` |
 
 `dns-non-cn-hk.srs` is the complement of the union of both lists, calculated
@@ -167,7 +157,7 @@ AS37963, AS45102, AS54113, AS58593, and AS209242. The refresh queries
 and collapses overlapping or adjacent IPv4 prefixes without widening their
 union. It publishes the
 [sing-box JSON source](rules/upstream/RouteViews/direct-asn-ip.json) and
-[SRS v2](srs/direct-asn-ip.srs) together. There is no DAT export.
+[SRS v2](srs/direct-asn-ip.srs) together.
 
 Each ASN must return at least one valid IPv4 prefix. A failed fetch,
 invalid response, or failed compilation leaves the previous published pair
